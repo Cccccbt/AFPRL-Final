@@ -1,190 +1,23 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>From Diaspora to Liberation</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;900&family=Source+Serif+4:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
-<style>
-/* VOICE everyday: a student online magazine, proud and serious
-   IDEA a printed Pan-African movement magazine you flip through, in the UNIA red, black and green
-   PICTURE the magazine itself: two-page spreads that turn like paper; the cover carries Moore's route
-   COLOUR paper-white pages on a quiet desk; deep green, red and black fields on openers
-   TYPE Archivo 900 headlines + Source Serif 4, sized to the page so spreads scale as one object
-   LAYOUT spread of two pages above 760px, single page below; toolbar under the book */
-:root{color-scheme:light dark;--desk:light-dark(#dfe5e1,#0a0e0c);--deskink:light-dark(#1b211e,#e3e9e5);--paper:#fbfbf9;--ink:#151515;--soft:#5b605d;--line:#e2e5e2;--green:#0a6b3d;--deep:#0b4a2c;--red:#c8102e;--black:#121212}
-:root[data-theme=light]{color-scheme:light}
-:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-html,body{height:100%}
-body{margin:0;background:var(--desk);color:var(--deskink);font:16px/1.5 "Source Serif 4",Georgia,serif;overflow:hidden;display:flex;flex-direction:column}
-.stage{flex:1;display:grid;place-items:center;padding:12px;cursor:pointer;perspective:2600px;touch-action:pan-y;user-select:none;-webkit-user-select:none}
-.book{position:relative;width:calc(var(--pw)*var(--n));height:var(--ph);transition:transform .7s cubic-bezier(.3,.7,.3,1);transform-style:preserve-3d}
-.book::before{content:"";position:absolute;inset:auto 4% -18px;height:24px;background:radial-gradient(closest-side,rgba(0,0,0,.28),transparent);transform:translateZ(-1px)}
-.leaf{position:absolute;top:0;height:100%;transform-style:preserve-3d;transform-origin:left center;transition:transform .9s cubic-bezier(.32,.72,.28,1)}
-.spread .leaf{left:50%;width:50%}
-.single .leaf{left:0;width:100%}
-.leaf.flipped{transform:rotateY(-180deg)}
-.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden;background:var(--paper);color:var(--ink);container-type:size;box-shadow:0 1px 2px rgba(0,0,0,.18)}
-.face.back{transform:rotateY(180deg)}
-.curl{position:absolute;right:0;bottom:0;width:6cqw;height:6cqw;background:linear-gradient(315deg,var(--desk) 0 49%,#cfd4d0 50%,#f2f3f1 75%);box-shadow:-.4cqw -.4cqw 1cqw rgba(0,0,0,.12);transition:width .25s,height .25s;z-index:2}
-.stage:hover .leaf:not(.flipped) .curl{width:8cqw;height:8cqw}
-.tip{display:flex;align-items:center;gap:2.4cqw;margin:0 7cqw 3.4cqw;padding:2.2cqw 3.4cqw;border:.3cqw solid rgba(255,255,255,.45);border-radius:10cqw;font:700 2.8cqw Archivo,Arial,sans-serif;color:#fff;align-self:flex-end}
-.tip svg{width:5cqw;height:5cqw;flex:none;animation:nudge 1.6s ease-in-out infinite}
-@keyframes nudge{0%,100%{transform:translateX(0)}50%{transform:translateX(1.2cqw)}}
-.single .face.back{background:transparent;box-shadow:none}
-.face::after{content:"";position:absolute;inset:0;pointer-events:none}
-.spread .face.front::after{background:linear-gradient(90deg,rgba(0,0,0,.16),rgba(0,0,0,0) 7%)}
-.spread .face.back::after{background:linear-gradient(270deg,rgba(0,0,0,.16),rgba(0,0,0,0) 7%)}
-.leaf.turning .face::after{background:linear-gradient(90deg,rgba(0,0,0,.22),rgba(0,0,0,.04) 40%,rgba(255,255,255,.08))}
-.pg{position:absolute;inset:0;padding:7cqw 7cqw 9cqw;display:flex;flex-direction:column;font-size:3.1cqw}
-.run{display:flex;justify-content:space-between;font:700 2.4cqw Archivo,Arial,sans-serif;color:var(--soft);border-bottom:.3cqw solid var(--ink);padding-bottom:1.6cqw;margin-bottom:5cqw}
-.num{position:absolute;bottom:4cqw;font:700 2.6cqw Archivo,Arial,sans-serif;color:var(--soft)}
-.front .num{right:12cqw}.back .num{left:7cqw}
-.single .num{right:12cqw;left:auto}
-h1,h2,h3,.lab,.k{font-family:Archivo,"Arial Narrow",Arial,sans-serif;margin:0}
-.lab{font-weight:700;font-size:2.6cqw;margin-bottom:2cqw}
-h2{font-weight:900;font-size:8.6cqw;line-height:1.02;letter-spacing:-.02em;text-wrap:balance}
-.bars{display:grid;gap:2.4cqw;margin:4cqw 0}
-.bars i{display:block;height:2.2cqw;border-radius:.5cqw;background:var(--line)}
-.bars.dk i{background:rgba(255,255,255,.22)}
-.slot{border:.45cqw dashed #c9cfcb;border-radius:1cqw;display:grid;place-content:center;text-align:center;font:500 2.6cqw Archivo,Arial,sans-serif;color:var(--soft);gap:.8cqw}
-.slot b{font-size:3.2cqw;color:var(--ink)}
-.dk .slot,.slot.dk{border-color:rgba(255,255,255,.4);color:rgba(255,255,255,.75)}
-.dk .slot b,.slot.dk b{color:#fff}
-.pull{font:900 6cqw/1.12 Archivo,Arial,sans-serif;color:var(--red);margin:3cqw 0;border-left:1cqw solid var(--red);padding-left:3cqw}
-.pull small{display:block;font:500 2.6cqw Archivo,Arial,sans-serif;color:var(--soft);margin-top:1.4cqw}
-.flag{display:grid;grid-template-rows:repeat(3,1.4cqw)}
-.flag i:nth-child(1){background:var(--red)}.flag i:nth-child(2){background:var(--black)}.flag i:nth-child(3){background:#1f9a5a}
-/* cover */
-.cover{background:var(--deep);color:#f3faf5}
-.cover .pg{padding:0}
-.cover .mast{display:flex;justify-content:space-between;align-items:baseline;padding:5cqw 7cqw 3cqw;font:900 5.6cqw Archivo,Arial,sans-serif;letter-spacing:-.01em}
-.cover .mast span{font-weight:500;font-size:2.6cqw;color:#bfe0cc}
-.cover h1{font-weight:900;font-size:8.4cqw;line-height:1.02;letter-spacing:-.02em;padding:4cqw 7cqw 0;text-wrap:balance}
-.cover .rt{flex:1;width:100%;min-height:0}
-.cover .foot{display:flex;justify-content:space-between;padding:0 7cqw 5cqw;font:700 2.6cqw Archivo,Arial,sans-serif;color:#bfe0cc}
-/* contents */
-.toc{list-style:none;margin:0;padding:0;display:grid;gap:0}
-.toc button{all:unset;box-sizing:border-box;cursor:pointer;width:100%;display:grid;grid-template-columns:7cqw minmax(0,1fr) auto;gap:3cqw;align-items:baseline;padding:2.6cqw 0;border-bottom:.25cqw solid var(--line);font:700 3.6cqw/1.2 Archivo,Arial,sans-serif}
-.toc button:hover,.toc button:focus-visible{color:var(--red)}
-.toc button:focus-visible{outline:.4cqw solid var(--red);outline-offset:.6cqw}
-.toc .n{color:var(--red);font-weight:900}
-.toc .p{color:var(--soft);font-weight:500}
-/* openers */
-.open{color:#fff}
-.open .pg{padding:7cqw}
-.open .k{font:900 34cqw/0.8 Archivo,Arial,sans-serif;opacity:.16;position:absolute;right:4cqw;top:3cqw}
-.open h2{font-size:10cqw;margin-top:auto}
-.open .slot{flex:1;margin-bottom:6cqw}
-/* timeline */
-.tl{list-style:none;margin:0;padding:0;display:grid;gap:2.6cqw;flex:1;align-content:start}
-.tl li{display:grid;grid-template-columns:15cqw minmax(0,1fr);gap:3cqw;align-items:center}
-.tl b{font:900 4.4cqw Archivo,Arial,sans-serif;color:var(--red);white-space:nowrap}
-.tl i{display:block;height:2cqw;border-radius:.5cqw;background:var(--line)}
-.src{margin:0;padding-left:5cqw;display:grid;gap:2.2cqw;font-size:3cqw}
-.src span{display:block;height:1.6cqw;width:70%;border-radius:.4cqw;background:var(--line);margin-top:1cqw}
-.backc{background:var(--black);color:#fff}
-.backc .pg{justify-content:space-between}
-.backc p{font:900 6cqw Archivo,Arial,sans-serif;margin:0}
-@media(prefers-reduced-motion:reduce){.leaf,.book{transition:none}.tip svg{animation:none}}
-</style>
+   <meta charset="utf-8">
+   <meta name="viewport" content="width=device-width, initial-scale=1">
+   <title>From Diaspora to Liberation</title>
+   <link rel="preconnect" href="https://fonts.googleapis.com">
+   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+   <link
+      href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;900&family=Source+Serif+4:ital,wght@0,400;0,600;1,400&display=swap"
+      rel="stylesheet">
+   <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
-<main class="stage" id="stage"><div class="book" id="book" aria-live="polite"></div></main>
-<script>
-{
-const sections=[["Section 1","What Is the African Diaspora?","Map slot","#0b4a2c"],["Section 2","Who Was Queen Mother Audley Moore?","Photo slot","#c8102e"],["Section 3","Pan-Africanism and Black Nationalism","Image slot","#121212"],["Section 4","Black Women and Radical Activism","Video slot","#0b4a2c"],["Section 5","Reparations and Black Liberation","Document slot","#c8102e"],["Section 6","Legacy and Connection to Africana Studies","Graphic slot","#121212"]];
-const stops=[["1898","New Iberia"],["c. 1919","New Orleans"],["1920s","Harlem"],["1957","New Orleans"],["1963","Los Angeles"],["1968","Detroit"],["1972","Ghana"],["1974","Dar es Salaam"]];
-const years=["1898","c. 1919","1920s","1930s","1950","1955","1957","1962","1963","1968","1972","1974","1995","1997"];
-const srcs=["Farmer, Queen Mother","Gomez, Reversing Sail","Clarke","Hine","Karenga","Asante","Rogers","McDuffie (2010)","Farmer (2016)","Farmer (2015)"];
-const bars=(n,last=70,cls='')=>`<div class="bars ${cls}">${Array.from({length:n},(_,i)=>`<i style="width:${i===n-1?last:100}%"></i>`).join('')}</div>`;
-const run=t=>`<div class="run"><span data-go="1" role="link" tabindex="0" title="Go to contents" style="cursor:pointer">The Diaspora Review ↺ Contents</span><span>${t}</span></div>`;
-
-const route=()=>{
-const W=400,H=330,xs=[60,150,90,190,120,230,300,340],ys=[20,58,96,134,172,210,262,300];
-let d=`M${xs[0]} ${ys[0]}`;for(let i=1;i<xs.length;i++){const my=(ys[i-1]+ys[i])/2;d+=` C ${xs[i-1]} ${my} ${xs[i]} ${my} ${xs[i]} ${ys[i]}`;}
-let o=`<svg class="rt" viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid meet" aria-label="Route of Audley Moore's life from New Iberia to Dar es Salaam">`;
-for(let k=0;k<3;k++)o+=`<path d="M200 ${226+k*9} q 9 -6 18 0 t 18 0 t 18 0 t 18 0" fill="none" stroke="#7fb896" stroke-width="1.4"/>`;
-o+=`<text x="281" y="232" fill="#7fb896" font-family="Archivo" font-size="9" font-weight="700">Atlantic</text>`;
-o+=`<path d="${d}" fill="none" stroke="#ff4d5e" stroke-width="3.5" stroke-linecap="round"/>`;
-stops.forEach(([y,p],i)=>{const af=i>=6,left=xs[i]>200;
-o+=`<circle cx="${xs[i]}" cy="${ys[i]}" r="${af?6.5:5}" fill="${af?'#111':'#fff'}" stroke="${af?'#3fd17f':'#ff4d5e'}" stroke-width="2.6"/>`;
-o+=`<text x="${left?xs[i]-12:xs[i]+12}" y="${ys[i]+4}" text-anchor="${left?'end':'start'}" font-family="Archivo"><tspan font-size="12" font-weight="900" fill="#ff6b78">${y}</tspan><tspan dx="5" font-size="10" font-weight="700" fill="#f3faf5">${p}</tspan></text>`;});
-return o+'</svg>';};
-
-const P=[];
-P.push({c:'cover',t:'Cover',h:`<div class="flag"><i></i><i></i><i></i></div><div class="mast">The Diaspora Review<span>Final project</span></div><h1>From Diaspora to Black Liberation</h1>${route()}<div class="tip"><span>Tap the page or swipe to start reading</span><svg viewBox="0 0 24 24" fill="none" stroke="#ff6b78" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 6l6 6-6 6"/></svg></div><div class="foot"><span>Audley Moore · Pan-Africanism · Black Nationalism</span><span>Werner &amp; Bintao Chi</span></div>`});
-P.push({t:'Contents',h:`${run('Contents')}<p class="lab" style="color:var(--green)">In this issue</p><h2 style="margin-bottom:4cqw">Contents</h2><ul class="toc" id="toc"></ul>`});
-P.push({t:'Our question',h:`${run('Our question')}<p class="lab" style="color:var(--red)">Research question</p><p class="pull" style="font-size:5.4cqw">How did the history and idea of the African diaspora shape Black nationalism, Pan-Africanism and the activism of Queen Mother Audley Moore?</p><div class="slot" style="flex:1;margin-top:4cqw"><b>Photo slot</b>Caption and credit</div>`});
-sections.forEach(([l,h,slot,col],i)=>{
-P.push({c:'open',bg:col,t:l,h:`<span class="k" aria-hidden="true">${i+1}</span><div class="slot dk"><b>${slot}</b>Caption and credit</div><p class="lab" style="color:rgba(255,255,255,.8)">${l}</p><h2>${h}</h2>`});
-P.push({t:l,h:`${run(l)}<p class="lab" style="color:var(--green)">${l}</p>${bars(5,64)}${i%2?'<p class="pull">Pull quote<small>Source, page</small></p>':'<div class="slot" style="height:22cqw;margin:2cqw 0"><b>Image slot</b>Caption</div>'}${bars(4,52)}<div style="margin-top:auto;border-top:.3cqw solid var(--ink);padding-top:2.4cqw"><p class="lab" style="margin:0">Sources for this section</p>${bars(2,60)}</div>`});});
-P.push({t:'Timeline',h:`${run('Timeline')}<h2 style="margin-bottom:4cqw">Timeline</h2><ul class="tl">${years.map((y,i)=>`<li><b>${y}</b><i style="width:${55+((i*37)%40)}%"></i></li>`).join('')}</ul>`});
-P.push({t:'Sources',h:`${run('Sources')}<h2 style="margin-bottom:4cqw">Sources</h2><ol class="src">${srcs.map(s=>`<li><b>${s}</b><span></span></li>`).join('')}</ol>`});
-P.push({c:'backc',t:'Back cover',h:`<div class="flag" style="margin:-7cqw -7cqw 0"><i></i><i></i><i></i></div><p>The Diaspora Review</p><div style="font:700 3cqw Archivo,Arial,sans-serif;color:#cfd6d1">Final project · Werner &amp; Bintao Chi</div>`});
-
-const tocItems=[[2,'','Our question'],...sections.map((s,i)=>[3+2*i,String(i+1),s[1]]),[15,'','Timeline'],[16,'','Sources']];
-const pageHTML=(i)=>{if(i<0||i>=P.length)return'';const p=P[i];
-const toc=i===1?'':'';
-let inner=p.h;
-if(i===1)inner=inner.replace('<ul class="toc" id="toc"></ul>',`<ul class="toc">${tocItems.map(([pg,n,t])=>`<li><button data-go="${pg}"><span class="n">${n}</span><span>${t}</span><span class="p">${pg}</span></button></li>`).join('')}</ul>`);
-const num=(i>0&&i<P.length-1&&!p.c)?`<span class="num">${i}</span>`:'';
-return`<div class="pg">${inner}</div>${num}`;};
-
-const book=document.getElementById('book'),stage=document.getElementById('stage');
-let mode='',leaves=[],cur=0,busy=0;
-const faceCls=(i,side)=>{const p=P[i];return`face ${side} ${p&&p.c?p.c:''}`;};
-const build=(keepPage)=>{
-const spread=stage.clientWidth>=760;mode=spread?'spread':'single';
-book.className='book '+mode;book.innerHTML='';leaves=[];
-const n=spread?Math.ceil(P.length/2):P.length;
-for(let k=0;k<n;k++){
-const fi=spread?2*k:k,bi=spread?2*k+1:-1;
-const el=document.createElement('div');el.className='leaf';
-const f=P[fi],b=P[bi];
-el.innerHTML=`<div class="${faceCls(fi,'front')}" style="${f&&f.bg?'background:'+f.bg:''}">${pageHTML(fi)}${fi<P.length-1?'<span class="curl" aria-hidden="true"></span>':''}</div><div class="${spread?faceCls(bi,'back'):'face back'}" style="${spread&&b&&b.bg?'background:'+b.bg:''}">${spread?pageHTML(bi):''}</div>`;
-book.appendChild(el);leaves.push(el);}
-cur=spread?Math.floor((keepPage+1)/2):keepPage;
-leaves.forEach((el,k)=>el.classList.toggle('flipped',k<cur));
-layout();stack();ui();};
-const layout=()=>{
-const spread=mode==='spread',aw=stage.clientWidth-24,ah=stage.clientHeight-24;
-const ratio=1.32;let pw=Math.min(spread?aw/2:aw,ah/ratio);pw=Math.max(150,pw);
-book.style.setProperty('--pw',pw+'px');book.style.setProperty('--ph',pw*ratio+'px');book.style.setProperty('--n',spread?2:1);
-const L=leaves.length;
-book.style.transform=spread?(cur===0?`translateX(${-pw/2}px)`:cur===L?`translateX(${pw/2}px)`:'none'):'none';};
-const stack=()=>{const L=leaves.length;leaves.forEach((el,k)=>{el.style.zIndex=k<cur?k+1:L-k+1;});};
-const lastFlip=()=>mode==='spread'?leaves.length:leaves.length-1;
-const pagesShown=()=>{if(mode==='single')return[cur];const l=2*cur-1,r=2*cur;return[l,r].filter(i=>i>=0&&i<P.length);};
-const ui=()=>{
-leaves.forEach((el,k)=>{const vis=mode==='spread'?(k===cur||k===cur-1):k===cur;el.querySelectorAll('button,[data-go]').forEach(b=>b.tabIndex=vis?0:-1);});};
-const turn=(dir)=>{
-if(dir>0&&cur>=lastFlip())return false;if(dir<0&&cur<=0)return false;
-const k=dir>0?cur:cur-1,el=leaves[k];
-el.style.zIndex=leaves.length+5;el.classList.add('turning');
-el.classList.toggle('flipped',dir>0);cur+=dir;layout();ui();
-clearTimeout(el._t);el._t=setTimeout(()=>{el.classList.remove('turning');stack();},900);
-return true;};
-const go=(page)=>{const target=mode==='spread'?Math.floor((page+1)/2):page;const dir=Math.sign(target-cur);if(!dir)return;
-let n=Math.abs(target-cur);const step=()=>{if(n--<=0)return;turn(dir);setTimeout(step,140);};step();};
-
-addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='PageDown'){turn(1);e.preventDefault();}if(e.key==='ArrowLeft'||e.key==='PageUp'){turn(-1);e.preventDefault();}if(e.key==='Home')go(0);if(e.key==='End')go(P.length-1);});
-let sx=null,sy=0;
-stage.addEventListener('pointerdown',e=>{sx=e.clientX;sy=e.clientY;});
-stage.addEventListener('pointerup',e=>{
-if(sx===null)return;const dx=e.clientX-sx,dy=e.clientY-sy;sx=null;
-const g=e.target.closest('[data-go]');if(g&&Math.abs(dx)<10){go(+g.dataset.go);return;}
-if(Math.abs(dx)>40&&Math.abs(dx)>Math.abs(dy)){turn(dx<0?1:-1);return;}
-if(Math.abs(dx)<10){const r=book.getBoundingClientRect(),x=(e.clientX-r.left)/r.width;
-if(mode==='spread'){const mid=e.clientX-stage.getBoundingClientRect().left>stage.clientWidth/2;turn(mid?1:-1);}else turn(x<.35?-1:1);}});
-book.addEventListener('keydown',e=>{const g=e.target.closest('[data-go]');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();e.stopPropagation();go(+g.dataset.go);}});
-const ro=new ResizeObserver(()=>{const m=stage.clientWidth>=760?'spread':'single';
-if(m!==mode){const keep=mode?pagesShown().slice(-1)[0]||0:0;build(keep);}else layout();});
-ro.observe(stage);
-}
-</script>
+   <main class="stage" id="stage">
+      <div class="book" id="book" aria-live="polite"></div>
+   </main>
+   <script src="script.js"></script>
 </body>
+
 </html>

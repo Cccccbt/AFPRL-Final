@@ -1,4 +1,3 @@
-// Content for the magazine. Each section has an opener and an article.
 const sections = [
     {
         title: "What Is the African Diaspora?",
@@ -14,7 +13,7 @@ const sections = [
         ],
         takeaway: "Displacement did not erase African identity. It helped create new forms of solidarity.",
         sources: "[1] Farmer, ch. 1; [2] Gomez."
-    }, 
+    },
     {
         title: "Who Was Queen Mother Audley Moore?",
         color: "#c8102e",
